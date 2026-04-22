@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura | Premium Electronics</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="glass-nav">
+    <div class="nav-content">
+      <div class="logo">Premium Luxury</div>
+      <div class="nav-links">
+        <a href="#" onclick="showSection('store')">Store</a>
+        <a href="#" onclick="showSection('cart')" id="cart-link">Cart (0)</a>
+        <a href="#" id="auth-link" onclick="toggleAuthModal()">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Store Section -->
+  <section id="store-section" class="container active-section">
+    <header class="hero">
+      <h1>Elevate Your Tech.</h1>
+      <p>Premium aesthetics. Uncompromised performance.</p>
+    </header>
+
+    <div class="product-grid" id="product-grid">
+      <!-- Products injected here -->
+      <div class="loader">Loading products...</div>
+    </div>
+  </section>
+
+  <!-- Cart Section -->
+  <section id="cart-section" class="container hidden-section">
+    <h2>Your Cart</h2>
+    <div class="cart-container">
+      <div id="cart-items" class="cart-items">
+        <!-- Cart items injected here -->
+      </div>
+      <div class="cart-summary glass-panel">
+        <h3>Order Summary</h3>
+        <div class="summary-row">
+          <span>Total:</span>
+          <span id="cart-total" class="highlight-text">$0.00</span>
+        </div>
+        <button class="btn primary-btn" onclick="checkout()" id="checkout-btn">Checkout Securely</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Orders Section (Hidden but functional) -->
+  <section id="orders-section" class="container hidden-section">
+    <h2>Your Orders</h2>
+    <div id="order-list" class="order-list"></div>
+  </section>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal glass-panel">
+      <span class="close-btn" onclick="toggleAuthModal()">&times;</span>
+      <h2 id="auth-title">Welcome Back</h2>
+      <div class="auth-form">
+        <input type="text" id="auth-name" placeholder="Name" class="hidden-input">
+        <input type="email" id="auth-email" placeholder="Email Address" required>
+        <input type="password" id="auth-password" placeholder="Password" required>
+        <button class="btn primary-btn" onclick="handleAuth()" id="auth-btn">Login</button>
+        <p class="toggle-text" onclick="toggleAuthMode()">Don't have an account? <span
+            class="highlight-text">Register</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
